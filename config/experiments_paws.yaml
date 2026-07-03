@@ -1,0 +1,29 @@
+# @package _global_
+defaults:
+  - data_cfg: paws_data
+  - agent_cfg: paws_policy
+  - reward_cfg: paws_advantage_transformer 
+  - replay_buffer_cfg: default
+  - pretrain_cfg: no_pretrain 
+  - logger_cfg: wandb
+  - _self_
+
+
+project_name: testing_code
+exp_name: paws
+job_type: test
+seed: 0
+device: cuda:0
+home_dir: ${oc.env:PWD}
+
+### Training parameters
+num_train_steps: 50000 
+
+###Evaluation parameters
+eval_frequency: 250
+num_eval_episodes: 25
+video_frequency: 1000 # 0 to disable
+num_video_episodes: 0
+save_checkpoint_steps: 0
+save_dir: ${home_dir}/saved_models/${project_name}/${exp_name}/${job_type}_seed_${seed}
+log_dir: ${home_dir}/logs/${project_name}/${exp_name} 

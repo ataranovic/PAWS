@@ -1,0 +1,3 @@
+buffer:
+  _target_: alg.buffer.ReplayBuffer.ReplayBuffer
+  capacity: -1

@@ -1,0 +1,3 @@
+_target_: loggers.Wandb_logger.Wandb_logger
+group: ${exp_name}
+printer: True

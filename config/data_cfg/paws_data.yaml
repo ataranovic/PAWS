@@ -1,0 +1,17 @@
+feedback_collector:
+  _target_: alg.teacher.FeedbackCollector.FeedbackCollector
+  num_dem_segments: 100
+  data_filepath: ${home_dir}/saved_data/${data_cfg.task.task_name}_dataset/${data_cfg.task.task_name}_${data_cfg.feedback_collector.num_dem_segments}_seed_${seed}_cpl.npz
+  pref_buffer_capacity: 1000000
+  cpl_sampling: True # Compare first half with the second segments - like in CPL paper
+  is_dense_pref: False
+  score_name: "expert_policy"
+  preference_sampling_params:
+    pref_segment_size: 64
+    num_prefs: 10000
+
+
+task:
+  _target_: task.metaworld_task_cpl.MetaworldTask
+  task_name: sweep-into-v2 # door-open-v2 #bin-picking-v2 #button-press-v2
+  timesteps_per_rollout: 250

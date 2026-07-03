@@ -1,0 +1,2 @@
+pretrainer:
+  _target_: alg.pretrain.no_pretrain.NoPretrain
